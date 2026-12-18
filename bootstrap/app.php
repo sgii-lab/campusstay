@@ -1,9 +1,9 @@
 <?php
 
+use App\Http\Middleware\LandlordMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
-use App\Http\Middleware\LandlordMiddleware;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -12,11 +12,6 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-
-        $middleware->validateCsrfTokens(except: [
-            'whatsapp/webhook',
-        ]);
-
         $middleware->alias([
             'landlord' => LandlordMiddleware::class,
         ]);

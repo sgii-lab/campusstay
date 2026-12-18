@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('password');
             $table->string('school')->nullable();
             $table->string('school_id')->nullable();
-            $table->enum('role', ['student','landlord','admin'])->default('student');
+            $table->enum('role', ['student', 'landlord', 'admin'])->default('student');
             $table->string('phone')->nullable();
             $table->string('whatsapp')->nullable();
             $table->string('preferred_location')->nullable();

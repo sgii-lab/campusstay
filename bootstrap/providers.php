@@ -1,6 +1,9 @@
 <?php
 
+use App\Providers\AppServiceProvider;
+use App\Providers\Filament\SgiiPanelProvider;
+
 return [
-    App\Providers\AppServiceProvider::class,
-    App\Providers\Filament\SgiiPanelProvider::class,
+    AppServiceProvider::class,
+    SgiiPanelProvider::class,
 ];

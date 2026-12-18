@@ -4,50 +4,42 @@ CampusStay ZW is a web platform designed to help students in Zimbabwe find affor
 
 ---
 
-## ✨ Features
-- **[Property Listings](ca://s?q=CampusStay_property_listings)**: Students can browse available rooms with images, descriptions, and prices.
-- **[Landlord Dashboard](ca://s?q=CampusStay_landlord_dashboard)**: Landlords can add, edit, and manage their listings.
-- **[Admin Panel](ca://s?q=CampusStay_admin_dashboard)**: Admins can approve or reject listings, ensuring quality and authenticity.
-- **[WhatsApp Integration](ca://s?q=CampusStay_WhatsApp_contact)**: Students can contact landlords directly via WhatsApp.
-- **[Authentication](ca://s?q=CampusStay_authentication)**: Role‑based access for students, landlords, and admins.
-- **[Responsive UI](ca://s?q=CampusStay_responsive_UI)**: Built with TailwindCSS for a clean, mobile‑friendly interface.
+The platform is being rebuilt. Accounts, the information pages and admin sign-in work today. Property search, bookings and institution workspaces are planned: see [docs/DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md) and [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
 
----
+## Requirements
 
-## 🛠 Tech Stack
-- **Backend**: Laravel 12 (PHP 8.2)
-- **Frontend**: Blade templates + TailwindCSS
-- **Database**: MySQL
-- **Admin Dashboard**: Filament
-- **Authentication**: Laravel Breeze
-- **Storage**: Local/public disk for property images
+- PHP 8.4 with `pdo_pgsql`, `redis`, `bcmath`, `intl`, `gd` and `zip`
+- PostgreSQL 17 with PostGIS 3
+- Redis
+- Composer, and Node.js 22 (or 20.19 and later)
 
----
+## Install
 
-## 🚀 Getting Started
-
-### Prerequisites
-- PHP 8.2+
-- Composer
-- MySQL
-- Node.js & npm
-
-### Installation
 ```bash
-# Clone the repository
 git clone git@github.com:sgii-lab/campusstay.git
 cd campusstay
-
-# Install dependencies
 composer install
-npm install && npm run build
-
-# Configure environment
+npm ci && npm run build
 cp .env.example .env
 php artisan key:generate
+```
 
-# Run migrations
-php artisan migrate
+In `.env`, set `DB_PASSWORD`, `ADMIN_EMAIL` and an `ADMIN_PASSWORD` of at least 12 characters. Then:
 
-# Start local server
+```bash
+bash database/setup.sh      # creates the databases; asks for your sudo password
+php artisan migrate --seed  # creates the tables and the first admin
 php artisan serve
+```
+
+The admin panel is at `/admin`.
+
+## Checks
+
+```bash
+php artisan test    # uses the campusstay_test database only
+composer lint       # code style
+composer analyse    # static analysis
+```
+
+If the app still refers to deleted code after an update, run `php artisan optimize:clear`.

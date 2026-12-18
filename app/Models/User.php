@@ -3,16 +3,14 @@
 namespace App\Models;
 
 use Database\Factories\UserFactory;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use App\Models\Property;
-use App\Models\StudentPropertyRequest;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
-class User extends Authenticatable
+class User extends Authenticatable implements FilamentUser, MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
@@ -26,7 +24,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'role', // 👈 include role so you can assign landlord/admin/student
+        'role',
         'school',
         'school_id',
         'preferences',
@@ -57,31 +55,25 @@ class User extends Authenticatable
         ];
     }
 
-    /**
-     * Relationship: A landlord can have many properties.
-     *
-     * @return HasMany
-     */
-    public function properties(): HasMany
-    {
-        return $this->hasMany(Property::class, 'landlord_id');
-    }
-
-    public function likedProperties(): BelongsToMany
-    {
-        return $this->belongsToMany(Property::class, 'student_property_likes', 'student_id', 'property_id')
-                    ->withTimestamps();
-    }
-
-    public function propertyRequests(): HasMany
-    {
-        return $this->hasMany(StudentPropertyRequest::class, 'student_id');
-    }
-
     public function isAdmin(): bool
     {
         return $this->role === 'admin';
     }
 
+    public function canAccessPanel(Panel $panel): bool
+    {
+        return $this->isAdmin();
+    }
 
+    /**
+     * The name of the route for this user's dashboard.
+     */
+    public function dashboardRoute(): string
+    {
+        return match ($this->role) {
+            'admin' => 'filament.admin.pages.dashboard',
+            'landlord' => 'landlord.dashboard',
+            default => 'student.dashboard',
+        };
+    }
 }
