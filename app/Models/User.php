@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Modules\Identity\Concerns\HasRoles;
 use App\Modules\Identity\Enums\AccountStatus;
 use App\Modules\Identity\Models\Consent;
 use Database\Factories\UserFactory;
@@ -29,7 +30,7 @@ use Illuminate\Support\Str;
 class User extends Authenticatable implements FilamentUser, HasAppAuthentication, HasAppAuthenticationRecovery, MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, HasUlids, InteractsWithAppAuthentication, InteractsWithAppAuthenticationRecovery, Notifiable;
+    use HasFactory, HasRoles, HasUlids, InteractsWithAppAuthentication, InteractsWithAppAuthenticationRecovery, Notifiable;
 
     /**
      * The attributes that are mass assignable.
@@ -40,7 +41,6 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
         'name',
         'email',
         'password',
-        'role',
         'date_of_birth',
         'school',
         'school_id',
@@ -129,14 +129,9 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
             ->toDateString();
     }
 
-    public function isAdmin(): bool
-    {
-        return $this->role === 'admin';
-    }
-
     public function canAccessPanel(Panel $panel): bool
     {
-        return $this->isAdmin() && $this->isActive();
+        return $this->isActive() && $this->isPlatformStaff();
     }
 
     /**
@@ -144,10 +139,10 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
      */
     public function dashboardRoute(): string
     {
-        return match ($this->role) {
-            'admin' => 'filament.admin.pages.dashboard',
-            'landlord' => 'landlord.dashboard',
-            default => 'student.dashboard',
+        return match (true) {
+            $this->isPlatformStaff() => 'filament.admin.pages.dashboard',
+            $this->isStudent() => 'student.dashboard',
+            default => 'workspaces.index',
         };
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Middleware\LandlordMiddleware;
+use App\Http\Middleware\EnsureUserIsStudent;
 use App\Modules\Identity\Http\Middleware\EnsureAccountIsActive;
 use App\Modules\Identity\Http\Middleware\NormaliseEmail;
 use Illuminate\Foundation\Application;
@@ -23,7 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
 
         $middleware->alias([
-            'landlord' => LandlordMiddleware::class,
+            'student' => EnsureUserIsStudent::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

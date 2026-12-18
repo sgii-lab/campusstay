@@ -134,7 +134,7 @@ class RegistrationRulesTest extends TestCase
     public function test_changing_email_needs_verifying_again(): void
     {
         Notification::fake();
-        $user = User::factory()->create();
+        $user = User::factory()->student()->create();
 
         $this->actingAs($user)->patch('/profile', ['name' => $user->name, 'email' => 'new@example.com']);
 

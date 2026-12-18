@@ -80,8 +80,8 @@ class SessionsTest extends TestCase
 
     public function test_devices_are_listed_for_their_owner_only(): void
     {
-        $user = User::factory()->create();
-        $this->signIn(User::factory()->create());
+        $user = User::factory()->student()->create();
+        $this->signIn(User::factory()->student()->create());
         $phone = $this->signIn($user);
         $this->signIn($user);
 
@@ -93,7 +93,7 @@ class SessionsTest extends TestCase
 
     public function test_signing_out_other_devices_keeps_this_one(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->student()->create();
         $here = $this->signIn($user);
         $other = $this->signIn($user, remember: true);
 
@@ -105,7 +105,7 @@ class SessionsTest extends TestCase
 
     public function test_remember_me_survives_an_ended_session_but_not_a_password_change(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->student()->create();
         $device = $this->signIn($user, remember: true);
 
         DB::table('sessions')->delete();
@@ -118,7 +118,7 @@ class SessionsTest extends TestCase
 
     public function test_a_live_session_ends_when_the_password_changes_by_any_route(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->student()->create();
         $device = $this->signIn($user);
 
         $user->fresh()->update(['password' => 'changed-elsewhere']);
@@ -128,7 +128,7 @@ class SessionsTest extends TestCase
 
     public function test_signing_out_other_devices_needs_the_password(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->student()->create();
         $here = $this->signIn($user);
         $other = $this->signIn($user);
 
@@ -139,7 +139,7 @@ class SessionsTest extends TestCase
 
     public function test_changing_the_password_signs_out_other_devices(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->student()->create();
         $here = $this->signIn($user);
         $other = $this->signIn($user, remember: true);
 
@@ -153,7 +153,7 @@ class SessionsTest extends TestCase
 
     public function test_resetting_a_forgotten_password_signs_out_every_device(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->student()->create();
         $device = $this->signIn($user, remember: true);
         $visitor = [];
 
@@ -167,7 +167,7 @@ class SessionsTest extends TestCase
 
     public function test_suspension_signs_the_user_out_at_once_and_blocks_sign_in(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->student()->create();
         $device = $this->signIn($user, remember: true);
 
         app(SuspendUser::class)($user, User::factory()->admin()->create(), 'Fraud report');
@@ -180,13 +180,13 @@ class SessionsTest extends TestCase
             ->assertSessionHasErrors(['email' => trans('auth.suspended')]);
         $this->browse($visitor, 'GET', '/student/dashboard')->assertRedirect('/login');
 
-        app(ReinstateUser::class)($user);
+        app(ReinstateUser::class)($user, User::factory()->admin()->create());
         $this->signIn($user);
     }
 
     public function test_a_session_that_survives_suspension_is_still_refused(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->student()->create();
         $device = $this->signIn($user);
 
         DB::table('users')->where('id', $user->id)->update(['status' => 'suspended']);
@@ -196,7 +196,7 @@ class SessionsTest extends TestCase
 
     public function test_a_wrong_password_does_not_reveal_a_suspension(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->student()->create();
         app(SuspendUser::class)($user, User::factory()->admin()->create(), 'Fraud report');
 
         $this->post('/login', ['email' => $user->email, 'password' => 'wrong'])
@@ -214,7 +214,7 @@ class SessionsTest extends TestCase
     public function test_admins_can_suspend_and_reinstate_from_the_panel(): void
     {
         $admin = User::factory()->admin()->create();
-        $user = User::factory()->create();
+        $user = User::factory()->student()->create();
         $this->actingAs($admin);
 
         Livewire::test(ListUsers::class)

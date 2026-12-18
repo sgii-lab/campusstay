@@ -1,13 +1,13 @@
 # Project Status
 
 **Updated:** 2026-12-18
-**Current milestone:** 1, Foundation. Slice 1.2 is complete on the branch `slice-1.2-identity`; slice 1.3 is in progress.
+**Current milestone:** 1, Foundation. Slice 1.2 is complete on the branch `slice-1.2-identity`. Slice 1.3 is complete on the branch `slice-1.3-permissions`; slice 1.4 is in progress.
 
 | Slice | State |
 |---|---|
 | 1.1 Platform | Complete |
 | 1.2 Identity | Complete |
-| 1.3 Permissions and audit | Not started |
+| 1.3 Permissions and audit | Complete |
 | 1.4 Design system | Not started |
 | 1.5 Records | Not started |
 
@@ -17,7 +17,7 @@ Run on the PC's own PostgreSQL 17 databases.
 
 | Check | Result |
 |---|---|
-| Tests | 81 passed |
+| Tests | 126 passed |
 | Code style and static analysis (level 6) | Clean |
 | Composer and npm advisories | None |
 | GitHub Actions | Updated, not run yet |
@@ -30,7 +30,8 @@ Run on the PC's own PostgreSQL 17 databases.
 | About, privacy and terms pages describe features that do not exist yet | 1.4, then legal review |
 | People are not asked to accept again when the terms or privacy version changes | Before the pilot |
 | Phone numbers are not verified | When an SMS supplier is chosen (Q9) |
-| Who suspended an account, and why, is kept only until reinstatement | 1.3, with the audit log |
+| Institutions cannot be created yet, so institution roles are tested but have no real use | 2 |
+| Database administrators can still bypass the audit log's protection, because the app's database user owns the table | Before the pilot, with a restricted database user |
 | The under-18 rule on applying has no effect yet, because applications do not exist | 6 |
 
 ## Pending decisions

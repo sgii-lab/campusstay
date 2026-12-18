@@ -20,13 +20,8 @@ erDiagram
     users ||--o| student_profiles : has
     users ||--o{ consents : gives
     users ||--o{ role_assignments : holds
-    roles ||--o{ role_assignments : "granted as"
-    roles ||--o{ role_permissions : includes
-    permissions ||--o{ role_permissions : "included in"
-    roles ||--o{ invitations : offers
     organisations |o--o{ role_assignments : scopes
     institutions |o--o{ role_assignments : scopes
-    users |o--o{ audit_logs : performs
     users ||--o{ files : uploads
     countries ||--o{ locations : contains
     locations |o--o{ locations : "parent of"
@@ -72,38 +67,26 @@ erDiagram
         timestamptz accepted_at
         timestamptz withdrawn_at "nullable"
     }
-    roles {
-        bigint id PK
-        string key UK
-        string scope "platform, organisation, institution"
-    }
-    permissions {
-        bigint id PK
-        string key UK
-        boolean is_sensitive
-    }
-    role_permissions {
-        bigint role_id PK,FK
-        bigint permission_id PK,FK
-    }
     role_assignments {
         bigint id PK
         bigint user_id FK
-        bigint role_id FK
+        string role
         bigint organisation_id FK "nullable"
         bigint institution_id FK "nullable"
-        bigint granted_by FK
+        bigint granted_by FK "nullable"
         timestamptz revoked_at "nullable"
     }
     invitations {
         bigint id PK
         string email
-        bigint role_id FK
+        string role
         bigint organisation_id FK "nullable"
         bigint institution_id FK "nullable"
+        bigint invited_by FK "nullable"
         string token_hash UK
         timestamptz expires_at
         timestamptz accepted_at "nullable"
+        timestamptz revoked_at "nullable"
     }
     files {
         bigint id PK
@@ -120,10 +103,12 @@ erDiagram
     }
     audit_logs {
         bigint id PK
-        bigint actor_id FK "nullable"
+        bigint actor_id "nullable"
         string action
         string subject_type
         bigint subject_id
+        bigint organisation_id "nullable"
+        bigint institution_id "nullable"
         jsonb changes
         string ip_address "nullable"
         timestamptz occurred_at
@@ -154,7 +139,7 @@ erDiagram
     }
 ```
 
-A check constraint makes each role assignment match its role's scope. `sessions`, `password_reset_tokens`, jobs and `notifications` are Laravel's standard tables.
+Roles and their permissions are defined in code, in the `Role` and `Permission` enums (D18). A check constraint makes each role assignment match its role's scope. A person holds at most one current role in each place. The database refuses to change or delete `audit_logs` rows, which have no foreign keys so that they outlive the records they describe. `sessions`, `password_reset_tokens`, jobs and `notifications` are Laravel's standard tables.
 
 ## 2. Institutions and providers (Milestones 2 and 3)
 

@@ -55,7 +55,7 @@ class LoginRequest extends FormRequest
             function (User $user) use (&$accepted): bool {
                 $accepted = $user;
 
-                return $user->isActive() && ! $user->isAdmin();
+                return $user->isActive() && ! $user->isPlatformStaff();
             },
             $this->boolean('remember'),
         );
@@ -72,7 +72,7 @@ class LoginRequest extends FormRequest
             throw ValidationException::withMessages(['email' => trans('auth.suspended')]);
         }
 
-        // Admins sign in where the authenticator code is checked.
+        // Platform staff sign in where the authenticator code is checked.
         if (! $signedIn) {
             throw new HttpResponseException(redirect()->route('filament.admin.auth.login'));
         }

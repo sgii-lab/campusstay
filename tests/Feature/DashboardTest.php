@@ -14,9 +14,11 @@ class DashboardTest extends TestCase
     #[DataProvider('dashboards')]
     public function test_each_role_is_sent_to_a_working_dashboard(string $role, string $path): void
     {
-        $user = $role === 'admin'
-            ? User::factory()->admin()->create()
-            : User::factory()->create(['role' => $role]);
+        $user = match ($role) {
+            'admin' => User::factory()->admin()->create(),
+            'landlord' => User::factory()->landlord()->create(),
+            default => User::factory()->student()->create(),
+        };
 
         $this->actingAs($user)->get('/dashboard')->assertRedirect($path);
         $this->actingAs($user)->get($path)->assertOk();
@@ -29,15 +31,15 @@ class DashboardTest extends TestCase
     {
         return [
             'student' => ['student', '/student/dashboard'],
-            'landlord' => ['landlord', '/landlord/dashboard'],
+            'landlord' => ['landlord', '/workspaces'],
             'admin' => ['admin', '/admin'],
         ];
     }
 
-    public function test_students_cannot_open_the_landlord_dashboard(): void
+    public function test_landlords_cannot_open_the_student_dashboard(): void
     {
-        $this->actingAs(User::factory()->create(['role' => 'student']))
-            ->get('/landlord/dashboard')
+        $this->actingAs(User::factory()->landlord()->create())
+            ->get('/student/dashboard')
             ->assertForbidden();
     }
 

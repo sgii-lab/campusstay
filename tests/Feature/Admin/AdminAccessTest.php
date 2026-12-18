@@ -3,6 +3,7 @@
 namespace Tests\Feature\Admin;
 
 use App\Models\User;
+use App\Modules\Identity\Enums\Role;
 use Database\Seeders\AdminUserSeeder;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Auth\Pages\Login;
@@ -48,7 +49,7 @@ class AdminAccessTest extends TestCase
 
     public function test_an_admin_without_an_authenticator_app_must_set_one_up(): void
     {
-        $this->actingAs(User::factory()->create(['role' => 'admin']))
+        $this->actingAs(User::factory()->admin()->create(['app_authentication_secret' => null]))
             ->get('/admin/users')
             ->assertRedirect('/admin/multi-factor-authentication/set-up');
     }
@@ -88,7 +89,7 @@ class AdminAccessTest extends TestCase
     #[DataProvider('otherRoles')]
     public function test_other_roles_are_refused_in_every_environment(string $role): void
     {
-        $user = User::factory()->create(['role' => $role]);
+        $user = $role === 'landlord' ? User::factory()->landlord()->create() : User::factory()->student()->create();
 
         foreach (['local', 'production'] as $environment) {
             config(['app.env' => $environment]);
@@ -133,14 +134,14 @@ class AdminAccessTest extends TestCase
         $this->seed(AdminUserSeeder::class);
 
         $admin = User::where('email', 'owner@example.com')->firstOrFail();
-        $this->assertTrue($admin->isAdmin());
+        $this->assertSame(Role::SuperAdmin, $admin->roleIn(null));
         $this->assertTrue(Hash::check('a-long-password', $admin->password));
     }
 
     public function test_seeder_never_resets_an_existing_password(): void
     {
         config(['campusstay.admin' => ['name' => 'Owner', 'email' => 'owner@example.com', 'password' => 'a-long-password']]);
-        User::factory()->create(['email' => 'owner@example.com', 'role' => 'admin', 'password' => 'changed-by-owner']);
+        User::factory()->create(['email' => 'owner@example.com', 'password' => 'changed-by-owner']);
 
         $this->seed(AdminUserSeeder::class);
 

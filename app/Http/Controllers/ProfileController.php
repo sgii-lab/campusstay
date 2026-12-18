@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Modules\Identity\Actions\DeleteAccount;
+use DomainException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -44,18 +46,19 @@ class ProfileController extends Controller
     /**
      * Delete the user's account.
      */
-    public function destroy(Request $request): RedirectResponse
+    public function destroy(Request $request, DeleteAccount $deleteAccount): RedirectResponse
     {
         $request->validateWithBag('userDeletion', [
             'password' => ['required', 'current_password'],
         ]);
 
-        $user = $request->user();
+        try {
+            $deleteAccount($request->user());
+        } catch (DomainException $exception) {
+            return back()->withErrors(['password' => $exception->getMessage()], 'userDeletion');
+        }
 
-        Auth::logout();
-
-        $user->delete();
-
+        Auth::forgetUser();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

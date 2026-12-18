@@ -9,6 +9,11 @@
             <x-input-error :messages="$errors->get('name')" class="mt-2" />
         </div>
 
+        @if ($invitation)
+            <p class="mt-4 text-sm text-gray-600">
+                You are registering to join {{ $invitation->workspace()?->workspaceName() }}. Keep the email below, as the invitation was sent to it.
+            </p>
+        @else
         <div class="mt-4">
             <x-input-label for="role" :value="__('Register as')" />
             <select id="role" name="role" required class="block mt-1 w-full border-gray-300 rounded-md shadow-sm">
@@ -17,6 +22,7 @@
             </select>
             <x-input-error :messages="$errors->get('role')" class="mt-2" />
         </div>
+        @endif
 
         <div class="mt-4">
             <x-input-label for="date_of_birth" :value="__('Date of birth')" />
@@ -39,7 +45,7 @@
         <!-- Email Address -->
         <div class="mt-4">
             <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
+            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email', $invitation?->email)" required autocomplete="username" />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 

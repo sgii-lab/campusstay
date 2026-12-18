@@ -23,6 +23,9 @@
 | D15 | Emails are stored in lower case, enforced by the database | PostgreSQL treats `Tari@x.com` and `tari@x.com` as different, unlike MySQL | None |
 | D16 | Landlords must be 18 or over; students may be younger | A landlord offers contracts. Follows Q6 | Confirm with the lawyer |
 | D17 | Deleting an account also deletes its consent records | Nothing else refers to accounts yet | Review the retention period with the lawyer before the pilot |
+| D18 | Roles and permissions are defined in code, not in `roles`, `permissions` and `role_permissions` tables. Changes the first database design; D7 otherwise stands | Nobody edits them while the site runs, so a change should be reviewed, tested and recorded like any other code | A new role needs a release. Tables can be added later if admins must define their own roles |
+| D19 | Deleting an account also deletes an organisation that has nobody else in it | Otherwise it would be left with no owner | Must be revisited in Milestone 3, when organisations have properties and bookings |
+| D20 | Platform staff have no access inside organisations and institutions through their platform role | Keeps each role limited to one place | Admin tools for organisations come with Milestones 2 and 3 |
 
 ## Where I recommend departing from the brief
 

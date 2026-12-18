@@ -20,11 +20,9 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::middleware('verified')->group(function () {
-        Route::view('/student/dashboard', 'student.dashboard')->name('student.dashboard');
-
-        Route::view('/landlord/dashboard', 'landlord.dashboard')
-            ->middleware('landlord')
-            ->name('landlord.dashboard');
+        Route::view('/student/dashboard', 'student.dashboard')
+            ->middleware('student')
+            ->name('student.dashboard');
     });
 });
 

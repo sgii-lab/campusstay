@@ -3,6 +3,8 @@
 namespace App\Http\Requests\Auth;
 
 use App\Models\User;
+use App\Modules\Identity\Enums\AccountType;
+use App\Modules\Identity\Models\Invitation;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Carbon;
@@ -13,7 +15,20 @@ class RegisterRequest extends FormRequest
 {
     protected function prepareForValidation(): void
     {
-        $this->mergeIfMissing(['role' => 'student']);
+        $this->mergeIfMissing(['role' => AccountType::Student->value]);
+    }
+
+    /**
+     * People registering with the address they were invited on join as staff,
+     * whatever the form says.
+     */
+    public function accountType(): AccountType
+    {
+        $invitation = Invitation::findUsable($this->session()->get('invitation_token'));
+
+        return $invitation !== null && $invitation->email === $this->input('email')
+            ? AccountType::Staff
+            : AccountType::from($this->validated('role'));
     }
 
     /**

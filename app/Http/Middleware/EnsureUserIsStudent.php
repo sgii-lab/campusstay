@@ -6,14 +6,14 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-class LandlordMiddleware
+class EnsureUserIsStudent
 {
     /**
      * @param  Closure(Request): Response  $next
      */
     public function handle(Request $request, Closure $next): Response
     {
-        abort_unless($request->user()?->role === 'landlord', 403);
+        abort_unless((bool) $request->user()?->isStudent(), 403);
 
         return $next($request);
     }

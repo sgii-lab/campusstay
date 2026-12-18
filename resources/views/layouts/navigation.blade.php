@@ -30,20 +30,18 @@
         @auth
             <div class="flex flex-col md:flex-row mt-2 md:mt-0">
 
-                @if(Auth::user()->role === 'landlord')
-
-                    <a href="{{ route('landlord.dashboard') }}"
-                       class="nav-link {{ request()->routeIs('landlord.dashboard') ? 'active' : '' }}">
-                        Landlord Dashboard
-                    </a>
-
-                @elseif(Auth::user()->role === 'student')
-
+                @if (Auth::user()->isStudent())
                     <a href="{{ route('student.dashboard') }}"
                        class="nav-link {{ request()->routeIs('student.dashboard') ? 'active' : '' }}">
                         Student Dashboard
                     </a>
+                @endif
 
+                @if (! Auth::user()->isStudent() || Auth::user()->currentRoles()->exists())
+                    <a href="{{ route('workspaces.index') }}"
+                       class="nav-link {{ request()->routeIs('workspaces.*') ? 'active' : '' }}">
+                        Workspaces
+                    </a>
                 @endif
 
             </div>

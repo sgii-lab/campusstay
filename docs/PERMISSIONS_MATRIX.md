@@ -94,6 +94,6 @@ Providers see a student's details only through an application, booking or conver
 
 - No one can verify, approve or endorse something they own or submitted.
 - Nobody can edit or delete the audit log, including `super_admin`.
-- Platform staff must use MFA. Sensitive actions ask for the password again.
+- Platform staff must use MFA. Managing staff and changing platform roles ask for the password again.
 - An organisation or institution must always keep at least one owner or administrator.
 - Suspending an account ends its sessions immediately.
