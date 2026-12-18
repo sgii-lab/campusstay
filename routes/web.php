@@ -19,13 +19,13 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    Route::view('/student/dashboard', 'student.dashboard')->name('student.dashboard');
-    Route::get('/student/change-password', [ProfileController::class, 'editPassword'])->name('student.changePassword');
-    Route::patch('/student/change-password', [ProfileController::class, 'updatePassword'])->name('student.updatePassword');
+    Route::middleware('verified')->group(function () {
+        Route::view('/student/dashboard', 'student.dashboard')->name('student.dashboard');
 
-    Route::view('/landlord/dashboard', 'landlord.dashboard')
-        ->middleware('landlord')
-        ->name('landlord.dashboard');
+        Route::view('/landlord/dashboard', 'landlord.dashboard')
+            ->middleware('landlord')
+            ->name('landlord.dashboard');
+    });
 });
 
 require __DIR__.'/auth.php';

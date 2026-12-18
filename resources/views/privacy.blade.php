@@ -5,6 +5,7 @@
 @section('content')
 <div class="max-w-4xl mx-auto bg-white shadow-md rounded-lg p-8 mt-6 mb-12">
     <h1 class="text-3xl font-bold text-gray-800 mb-6">Privacy Policy</h1>
+    <p class="text-sm text-gray-500 mb-6">Version {{ config('campusstay.legal.privacy') }}</p>
     <p class="text-gray-600 mb-8">
         CampusStay values your privacy. This policy explains how we collect, use, and protect your personal information.
     </p>

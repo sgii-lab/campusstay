@@ -14,7 +14,9 @@ class DashboardTest extends TestCase
     #[DataProvider('dashboards')]
     public function test_each_role_is_sent_to_a_working_dashboard(string $role, string $path): void
     {
-        $user = User::factory()->create(['role' => $role]);
+        $user = $role === 'admin'
+            ? User::factory()->admin()->create()
+            : User::factory()->create(['role' => $role]);
 
         $this->actingAs($user)->get('/dashboard')->assertRedirect($path);
         $this->actingAs($user)->get($path)->assertOk();

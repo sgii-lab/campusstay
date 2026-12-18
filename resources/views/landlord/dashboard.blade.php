@@ -14,6 +14,6 @@
 
     <p class="text-gray-600 mb-6">Property listings are not open yet.</p>
 
-    <a href="{{ route('profile.edit') }}" class="text-blue-600 hover:underline">Edit profile</a>
+    <x-account-links />
 </div>
 @endsection

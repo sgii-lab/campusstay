@@ -34,6 +34,22 @@ class UserFactory extends Factory
     }
 
     /**
+     * An administrator who has already set up an authenticator app.
+     */
+    public function admin(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => 'admin',
+            'app_authentication_secret' => 'JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP',
+        ]);
+    }
+
+    public function landlord(): static
+    {
+        return $this->state(fn (array $attributes) => ['role' => 'landlord']);
+    }
+
+    /**
      * Indicate that the model's email address should be unverified.
      */
     public function unverified(): static

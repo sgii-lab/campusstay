@@ -14,7 +14,6 @@
 
     <p class="text-gray-600 mb-6">Property search and applications are not open yet.</p>
 
-    <a href="{{ route('profile.edit') }}" class="text-blue-600 hover:underline">Edit profile</a>
-    <a href="{{ route('student.changePassword') }}" class="text-blue-600 hover:underline ml-4">Change password</a>
+    <x-account-links />
 </div>
 @endsection

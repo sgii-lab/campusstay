@@ -26,6 +26,9 @@ class RegistrationTest extends TestCase
 
             // Default role for the test
             'role' => 'student',
+            'date_of_birth' => '2000-01-31',
+            'terms' => '1',
+            'privacy' => '1',
         ]);
 
         $this->assertAuthenticated();

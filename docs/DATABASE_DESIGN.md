@@ -44,7 +44,11 @@ erDiagram
         string status "active, suspended, closed"
         timestamptz email_verified_at "nullable"
         timestamptz phone_verified_at "nullable"
-        text mfa_secret "nullable, encrypted"
+        timestamptz suspended_at "nullable"
+        bigint suspended_by FK "nullable"
+        text suspension_reason "nullable"
+        text app_authentication_secret "nullable, encrypted"
+        text app_authentication_recovery_codes "nullable, encrypted"
     }
     student_profiles {
         bigint id PK

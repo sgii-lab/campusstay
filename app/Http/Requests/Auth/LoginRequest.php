@@ -2,9 +2,11 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Models\User;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
@@ -36,21 +38,44 @@ class LoginRequest extends FormRequest
     /**
      * Attempt to authenticate the request's credentials.
      *
+     * The callback runs only after the password is accepted, so the special
+     * cases reveal nothing to someone guessing.
+     *
      * @throws ValidationException
+     * @throws HttpResponseException
      */
     public function authenticate(): void
     {
         $this->ensureIsNotRateLimited();
 
-        if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
+        $accepted = null;
+
+        $signedIn = Auth::attemptWhen(
+            $this->only('email', 'password'),
+            function (User $user) use (&$accepted): bool {
+                $accepted = $user;
+
+                return $user->isActive() && ! $user->isAdmin();
+            },
+            $this->boolean('remember'),
+        );
+
+        if ($accepted === null) {
             RateLimiter::hit($this->throttleKey());
 
-            throw ValidationException::withMessages([
-                'email' => trans('auth.failed'),
-            ]);
+            throw ValidationException::withMessages(['email' => trans('auth.failed')]);
         }
 
         RateLimiter::clear($this->throttleKey());
+
+        if (! $accepted->isActive()) {
+            throw ValidationException::withMessages(['email' => trans('auth.suspended')]);
+        }
+
+        // Admins sign in where the authenticator code is checked.
+        if (! $signedIn) {
+            throw new HttpResponseException(redirect()->route('filament.admin.auth.login'));
+        }
     }
 
     /**

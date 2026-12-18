@@ -9,24 +9,31 @@
             <x-input-error :messages="$errors->get('name')" class="mt-2" />
         </div>
 
-        <div>
-            <label for="role">Register as:</label>
-            <select id="role" name="role" required>
-                <option value="student">Student</option>
-                <option value="landlord">Landlord</option>
+        <div class="mt-4">
+            <x-input-label for="role" :value="__('Register as')" />
+            <select id="role" name="role" required class="block mt-1 w-full border-gray-300 rounded-md shadow-sm">
+                <option value="student" @selected(old('role') === 'student')>Student</option>
+                <option value="landlord" @selected(old('role') === 'landlord')>Landlord</option>
             </select>
+            <x-input-error :messages="$errors->get('role')" class="mt-2" />
         </div>
 
-        <!-- Phone Number -->
-        <div>
-            <label class="block font-semibold">Phone</label>
-            <input type="text" name="phone" class="w-full border rounded px-3 py-2" placeholder="0712345678" required>
+        <div class="mt-4">
+            <x-input-label for="date_of_birth" :value="__('Date of birth')" />
+            <x-text-input id="date_of_birth" class="block mt-1 w-full" type="date" name="date_of_birth" :value="old('date_of_birth')" required autocomplete="bday" />
+            <x-input-error :messages="$errors->get('date_of_birth')" class="mt-2" />
         </div>
 
-        <!-- WhatsApp Number -->
-        <div>
-            <label class="block font-semibold">WhatsApp Number</label>
-            <input type="text" name="whatsapp" class="w-full border rounded px-3 py-2" placeholder="0712345678" required>
+        <div class="mt-4">
+            <x-input-label for="phone" :value="__('Phone (optional)')" />
+            <x-text-input id="phone" class="block mt-1 w-full" type="tel" name="phone" :value="old('phone')" placeholder="0712345678" autocomplete="tel" />
+            <x-input-error :messages="$errors->get('phone')" class="mt-2" />
+        </div>
+
+        <div class="mt-4">
+            <x-input-label for="whatsapp" :value="__('WhatsApp number (optional)')" />
+            <x-text-input id="whatsapp" class="block mt-1 w-full" type="tel" name="whatsapp" :value="old('whatsapp')" placeholder="0712345678" autocomplete="tel" />
+            <x-input-error :messages="$errors->get('whatsapp')" class="mt-2" />
         </div>
 
         <!-- Email Address -->
@@ -57,6 +64,19 @@
                             name="password_confirmation" required autocomplete="new-password" />
 
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
+        </div>
+
+        <div class="mt-4 space-y-2">
+            <label for="terms" class="flex items-start gap-2 text-sm text-gray-600">
+                <input id="terms" type="checkbox" name="terms" value="1" required @checked(old('terms')) class="mt-1 rounded border-gray-300">
+                <span>I accept the <a href="{{ route('terms') }}" target="_blank" class="underline">terms and conditions</a>.</span>
+            </label>
+            <x-input-error :messages="$errors->get('terms')" class="mt-2" />
+            <label for="privacy" class="flex items-start gap-2 text-sm text-gray-600">
+                <input id="privacy" type="checkbox" name="privacy" value="1" required @checked(old('privacy')) class="mt-1 rounded border-gray-300">
+                <span>I accept the <a href="{{ route('privacy') }}" target="_blank" class="underline">privacy policy</a>.</span>
+            </label>
+            <x-input-error :messages="$errors->get('privacy')" class="mt-2" />
         </div>
 
         <div class="flex items-center justify-end mt-4">

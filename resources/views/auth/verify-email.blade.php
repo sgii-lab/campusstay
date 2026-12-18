@@ -28,4 +28,8 @@
             </button>
         </form>
     </div>
+
+    <p class="mt-4 text-sm text-gray-600">
+        Wrong address? <a href="{{ route('profile.edit') }}" class="underline">Change your email</a>.
+    </p>
 </x-guest-layout>

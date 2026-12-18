@@ -32,7 +32,7 @@ php artisan migrate --seed  # creates the tables and the first admin
 php artisan serve
 ```
 
-The admin panel is at `/admin`.
+The admin panel is at `/admin`. On first sign-in you link an authenticator app, such as Google Authenticator, and receive recovery codes. Keep those codes somewhere safe.
 
 ## Checks
 

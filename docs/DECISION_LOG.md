@@ -19,6 +19,10 @@
 | D11 | Host on a GetHost self-managed Cloud VPS, not shared hosting | Full root access allows PostGIS, Redis and queue workers. Its shared plans list cPanel and Memcached but not these | You, or someone you appoint, must maintain the server |
 | D12 | One sign-in for everyone; the separate `admin` guard is removed | Admins had to sign in twice. `User::canAccessPanel()` now decides who enters `/admin` | Extra protection for staff comes from MFA in slice 1.2 |
 | D13 | Pilot server needs at least 4 GB of memory | PostgreSQL, Redis, PHP, queue workers and malware scanning share one machine | A 1 GB server suits a demonstration only |
+| D14 | Admins sign in at `/admin/login` only. Changes D12 | The authenticator code is checked there, so signing in at `/login` would have skipped it | `/login` checks the password, then sends admins to their own page |
+| D15 | Emails are stored in lower case, enforced by the database | PostgreSQL treats `Tari@x.com` and `tari@x.com` as different, unlike MySQL | None |
+| D16 | Landlords must be 18 or over; students may be younger | A landlord offers contracts. Follows Q6 | Confirm with the lawyer |
+| D17 | Deleting an account also deletes its consent records | Nothing else refers to accounts yet | Review the retention period with the lawyer before the pilot |
 
 ## Where I recommend departing from the brief
 

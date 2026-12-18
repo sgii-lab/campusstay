@@ -4,6 +4,16 @@
 <div class="max-w-2xl mx-auto p-6 bg-white shadow rounded">
     <h2 class="text-xl font-bold mb-4">Profile</h2>
 
+    <x-account-links class="mb-6" />
+
+    @if ($errors->any() || $errors->userDeletion->any())
+        <div class="bg-red-100 text-red-700 p-2 mb-4 rounded">
+            @foreach ([...$errors->all(), ...$errors->userDeletion->all()] as $error)
+                <p>{{ $error }}</p>
+            @endforeach
+        </div>
+    @endif
+
     @if (session('status') === 'profile-updated')
         <div class="bg-green-100 text-green-700 p-2 mb-4 rounded">
             Profile updated successfully.
