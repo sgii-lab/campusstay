@@ -26,6 +26,9 @@
 | D18 | Roles and permissions are defined in code, not in `roles`, `permissions` and `role_permissions` tables. Changes the first database design; D7 otherwise stands | Nobody edits them while the site runs, so a change should be reviewed, tested and recorded like any other code | A new role needs a release. Tables can be added later if admins must define their own roles |
 | D19 | Deleting an account also deletes an organisation that has nobody else in it | Otherwise it would be left with no owner | Must be revisited in Milestone 3, when organisations have properties and bookings |
 | D20 | Platform staff have no access inside organisations and institutions through their platform role | Keeps each role limited to one place | Admin tools for organisations come with Milestones 2 and 3 |
+| D21 | Pages load no JavaScript library. Menus are plain HTML, and a 1 KB script adds the offline message and stops double submissions. Changes the earlier choice of Alpine | Nothing on the pages needs it yet, and phones on slow connections load less. Pages also work without JavaScript | Alpine can return when a page needs it, such as the Milestone 4 filters |
+| D22 | Brand colours are the logo's navy and green, where the brief suggested blue or teal accents | The site should match the logo | None |
+| D23 | The contact form is replaced by an email address and phone number | It told people their message was sent, then discarded it | A form returns with support tickets, before the pilot |
 
 ## Where I recommend departing from the brief
 

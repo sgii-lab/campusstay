@@ -29,7 +29,7 @@ class AuditLogResource extends Resource
             ->defaultSort('id', 'desc')
             ->modifyQueryUsing(fn (Builder $query) => $query->with('actor'))
             ->columns([
-                TextColumn::make('occurred_at')->label('When')->dateTime(timezone: config('campusstay.timezone')),
+                TextColumn::make('occurred_at')->label('When')->sortable()->dateTime(timezone: config('campusstay.timezone')),
                 TextColumn::make('action')->badge(),
                 TextColumn::make('actor')
                     ->label('Who')

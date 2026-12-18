@@ -1,16 +1,21 @@
 <?php
 
-use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DevMailController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')->name('home');
 Route::view('/about', 'about')->name('about');
 Route::view('/contact', 'contact')->name('contact');
-Route::post('/contact/submit', [ContactController::class, 'submit'])->name('contact.submit');
 Route::view('/privacy-policy', 'privacy')->name('privacy');
 Route::view('/terms', 'terms')->name('terms');
+
+// For development only: every component on one page, and a test mailbox.
+if (app()->environment('local', 'testing')) {
+    Route::view('/design-system', 'design-system')->name('design-system');
+    Route::get('/dev/mail', DevMailController::class)->name('dev.mail');
+}
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');

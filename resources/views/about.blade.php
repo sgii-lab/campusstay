@@ -1,43 +1,22 @@
-@extends('layouts.app')
+<x-layouts.page title="About CampusStay">
+    <p>CampusStay ZW is an accommodation platform for students in Zimbabwe, and for the landlords, residences and institutions that house them. It is still being built.</p>
 
-@section('title', 'About Us')
-
-@section('content')
-<div class="max-w-4xl mx-auto bg-white shadow-md rounded-lg p-8 mt-6 mb-12">
-    <h1 class="text-3xl font-bold text-gray-800 mb-6">About CampusStay</h1>
-    <p class="text-gray-600 mb-8">
-        CampusStay is a platform designed to simplify student housing in Zimbabwe.
-        We connect students with trusted landlords, making the process of finding accommodation transparent, secure, and stress‑free.
-    </p>
-
-    <h2 class="text-xl font-semibold text-gray-700 mt-6 mb-3">Our Mission</h2>
-    <p class="text-gray-600 mb-4">
-        To empower students by providing access to affordable, safe, and reliable housing options while supporting landlords with an easy‑to‑use system for managing their properties.
-    </p>
-
-    <h2 class="text-xl font-semibold text-gray-700 mt-6 mb-3">Our Vision</h2>
-    <p class="text-gray-600 mb-4">
-        We envision a future where every student can focus on their education without worrying about accommodation challenges, and every landlord can reach the right tenants effortlessly.
-    </p>
-
-    <h2 class="text-xl font-semibold text-gray-700 mt-6 mb-3">What We Offer</h2>
-    <ul class="list-disc list-inside text-gray-600 mb-4">
-        <li>Verified property listings with images, descriptions, and pricing.</li>
-        <li>Direct communication between students and landlords via WhatsApp integration.</li>
-        <li>Role‑based dashboards for students, landlords, and administrators.</li>
-        <li>Secure authentication and data protection for all users.</li>
+    <h2>What works now</h2>
+    <ul>
+        <li>Students and landlords can create an account.</li>
+        <li>Landlords can invite staff and choose what each person may do.</li>
+        <li>Everyone can see where they are signed in, and sign out their other devices.</li>
     </ul>
 
-    <h2 class="text-xl font-semibold text-gray-700 mt-6 mb-3">Why Choose CampusStay?</h2>
-    <p class="text-gray-600 mb-4">
-        Unlike traditional housing searches, CampusStay ensures transparency, reduces fraud, and streamlines the rental process.
-        Our responsive design makes it easy to access the platform on any device, anytime.
-    </p>
+    <h2>What we are working towards</h2>
+    <p>These parts are planned and not available yet:</p>
+    <ul>
+        <li>Searching for rooms near a campus, with the full cost shown.</li>
+        <li>Checks on landlords and properties.</li>
+        <li>Applying for and booking a bed online.</li>
+        <li>Tools for universities and colleges to guide their students.</li>
+    </ul>
 
-    <h2 class="text-xl font-semibold text-gray-700 mt-6 mb-3">Contact Us</h2>
-    <p class="text-gray-600 mb-4">
-        Have questions or feedback? Reach out to us at
-        <a href="mailto:support@campusstay.com" class="text-blue-600 hover:underline">support@campusstay.com</a>.
-    </p>
-</div>
-@endsection
+    <h2>Talk to us</h2>
+    <p>Questions and ideas are welcome on the <a href="{{ route('contact') }}" class="link">contact page</a>.</p>
+</x-layouts.page>

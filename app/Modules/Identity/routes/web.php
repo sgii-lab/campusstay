@@ -25,6 +25,7 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('verified')->prefix('workspaces')->name('workspaces.')->group(function () {
         Route::get('/', [WorkspaceController::class, 'index'])->name('index');
+        Route::get('/{type}/{workspace}', [WorkspaceController::class, 'show'])->name('show');
 
         Route::prefix('{type}/{workspace}/staff')
             ->name('staff.')

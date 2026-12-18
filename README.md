@@ -34,12 +34,17 @@ php artisan serve
 
 The admin panel is at `/admin`. On first sign-in you link an authenticator app, such as Google Authenticator, and receive recovery codes. Keep those codes somewhere safe.
 
+## Emails while developing
+
+No email is really sent. With `APP_ENV=local` in `.env`, open `/dev/mail` to read them and follow their links. The page does not exist in production, and only answers a browser on the same computer.
+
 ## Checks
 
 ```bash
 php artisan test    # uses the campusstay_test database only
 composer lint       # code style
 composer analyse    # static analysis
+npm run check:pages # every page in a real browser; needs Chromium or Chrome
 ```
 
 If the app still refers to deleted code after an update, run `php artisan optimize:clear`.

@@ -61,7 +61,7 @@ Blade, the API and Filament all call the same **actions**, so each business rule
 | Database | PostgreSQL 17 with PostGIS 3 and `btree_gist` (D2) |
 | Cache and queue | Redis |
 | Platform admin | Filament 5 (D3) |
-| Other portals | Blade, Tailwind and Alpine |
+| Other portals | Blade and Tailwind; no JavaScript library until a page needs one (D21) |
 | Maps | MapLibre or Leaflet; tile supplier is still open (Q9) |
 | Files | S3-compatible storage; private files use short-lived signed links |
 | Quality | PHPUnit, Pint, Larastan |

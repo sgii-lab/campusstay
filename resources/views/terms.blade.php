@@ -1,61 +1,35 @@
-@extends('layouts.app')
+<x-layouts.page title="Terms and conditions" :note="'Version '.config('campusstay.legal.terms')">
+    <p>These terms apply when you create an account on CampusStay ZW or use the site.</p>
 
-@section('title', 'Terms & Conditions')
+    <h2>1. What CampusStay offers</h2>
+    <p>CampusStay is still being built. Today you can create an account, manage it, and, as a landlord, invite staff. Property listings, applications, bookings and payments are not available yet. We will update these terms before they open.</p>
 
-@section('content')
-<div class="max-w-4xl mx-auto bg-white shadow-md rounded-lg p-8 mt-6 mb-12">
-    <h1 class="text-3xl font-bold text-gray-800 mb-6">Terms & Conditions</h1>
-    <p class="text-sm text-gray-500 mb-6">Version {{ config('campusstay.legal.terms') }}</p>
-    <p class="text-gray-600 mb-8">
-        By accessing and using CampusStay, you agree to comply with the following terms and conditions.
-        Please read them carefully before using our services.
-    </p>
-
-    <h2 class="text-xl font-semibold text-gray-700 mt-6 mb-3">1. Acceptance of Terms</h2>
-    <p class="text-gray-600 mb-4">
-        By registering or using CampusStay, you acknowledge that you have read, understood, and agree to be bound by these Terms & Conditions.
-    </p>
-
-    <h2 class="text-xl font-semibold text-gray-700 mt-6 mb-3">2. User Responsibilities</h2>
-    <ul class="list-disc list-inside text-gray-600 mb-4">
-        <li>You must provide accurate and complete information during registration.</li>
-        <li>You are responsible for maintaining the confidentiality of your account credentials.</li>
-        <li>You agree not to misuse the platform for fraudulent or illegal activities.</li>
+    <h2>2. Your account</h2>
+    <ul>
+        <li>Give accurate information when you register, including your date of birth.</li>
+        <li>You must be 18 or over to register as a landlord.</li>
+        <li>Keep your password to yourself. Tell us if you think someone else has used your account.</li>
+        <li>Do not use CampusStay for fraud or anything illegal, or to harass others.</li>
     </ul>
 
-    <h2 class="text-xl font-semibold text-gray-700 mt-6 mb-3">3. Property Listings</h2>
-    <p class="text-gray-600 mb-4">
-        Landlords are responsible for the accuracy of property details. CampusStay reserves the right to reject or remove listings that violate our policies.
-    </p>
+    <h2>3. Organisations and staff</h2>
+    <p>If you own an organisation on CampusStay, you decide who joins it and what they may do. Remove people who should no longer have access.</p>
 
-    <h2 class="text-xl font-semibold text-gray-700 mt-6 mb-3">4. Communication</h2>
-    <p class="text-gray-600 mb-4">
-        Students and landlords must provide valid contact information. Communication through CampusStay should remain respectful and professional.
-    </p>
+    <h2>4. Suspension and closing your account</h2>
+    <p>We may suspend an account that breaks these terms. You can delete your account at any time from your profile page. If you are the only owner of an organisation that has other staff, make someone else an owner first.</p>
 
-    <h2 class="text-xl font-semibold text-gray-700 mt-6 mb-3">5. Privacy Policy</h2>
-    <p class="text-gray-600 mb-4">
-        Your data will be handled in accordance with our Privacy Policy. We do not sell or share personal information with third parties without consent.
-    </p>
+    <h2>5. Privacy</h2>
+    <p>The <a href="{{ route('privacy') }}" class="link">privacy policy</a> explains what we store and why.</p>
 
-    <h2 class="text-xl font-semibold text-gray-700 mt-6 mb-3">6. Limitation of Liability</h2>
-    <p class="text-gray-600 mb-4">
-        CampusStay acts as a platform to connect students and landlords. We are not liable for disputes, damages, or losses arising from property rentals.
-    </p>
+    <h2>6. Liability</h2>
+    <p>CampusStay is a platform, not a landlord or an agent. As far as the law allows, we are not liable for agreements that people make with each other outside the site.</p>
 
-    <h2 class="text-xl font-semibold text-gray-700 mt-6 mb-3">7. Amendments</h2>
-    <p class="text-gray-600 mb-4">
-        CampusStay reserves the right to update these Terms & Conditions at any time. Continued use of the platform constitutes acceptance of the updated terms.
-    </p>
+    <h2>7. Changes</h2>
+    <p>When these terms change, we publish them here with a new version.</p>
 
-    <h2 class="text-xl font-semibold text-gray-700 mt-6 mb-3">8. Governing Law</h2>
-    <p class="text-gray-600 mb-4">
-        These Terms & Conditions shall be governed by and construed in accordance with the laws of Zimbabwe.
-    </p>
+    <h2>8. Governing law</h2>
+    <p>The laws of Zimbabwe apply to these terms.</p>
 
-    <p class="text-gray-600 mt-8">
-        If you have any questions regarding these Terms & Conditions, please contact us at
-        <a href="mailto:support@campusstay.com" class="text-blue-600 hover:underline">support@campusstay.com</a>.
-    </p>
-</div>
-@endsection
+    <h2>9. Questions</h2>
+    <p>Write to <a href="mailto:{{ config('campusstay.support.email') }}" class="link">{{ config('campusstay.support.email') }}</a>.</p>
+</x-layouts.page>

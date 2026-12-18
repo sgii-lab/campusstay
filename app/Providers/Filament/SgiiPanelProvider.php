@@ -36,8 +36,14 @@ class SgiiPanelProvider extends PanelProvider
                 AppAuthentication::make()->recoverable()->brandName('CampusStay'),
             ], isRequired: true)
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => Color::hex('#1b7329'),
             ])
+            ->brandName('CampusStay ZW')
+            ->brandLogo(asset('images/logo.png'))
+            ->brandLogoHeight('1.75rem')
+            ->favicon(asset('favicon.png'))
+            // The logo needs a light background.
+            ->darkMode(false)
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([

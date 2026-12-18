@@ -1,43 +1,31 @@
-@extends('layouts.app')
-
-@section('title', 'Signed-in devices')
-
-@section('content')
-<div class="max-w-2xl mx-auto bg-white shadow-md rounded-lg p-6">
-    <h1 class="text-2xl font-bold mb-4">Signed-in devices</h1>
-
-    <x-account-links class="mb-6" />
-
+<x-layouts.portal title="Signed-in devices">
     @if (session('status'))
-        <div role="status" class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 rounded mb-4">
-            {{ session('status') }}
-        </div>
+        <x-alert>{{ session('status') }}</x-alert>
     @endif
 
-    <ul class="divide-y mb-6">
-        @foreach ($devices as $device)
-            <li class="py-3">
-                <p class="font-semibold">{{ $device['name'] }}@if ($device['is_current']) (this device)@endif</p>
-                <p class="text-sm text-gray-600">{{ $device['ip_address'] }}, active {{ $device['last_active'] }}</p>
-            </li>
-        @endforeach
-    </ul>
+    <x-card>
+        <ul class="divide-y divide-slate-200">
+            @foreach ($devices as $device)
+                <li class="flex flex-wrap items-center justify-between gap-2 py-3 first:pt-0 last:pb-0">
+                    <div>
+                        <p class="font-semibold text-navy-900">{{ $device['name'] }}</p>
+                        <p class="text-sm text-slate-600">{{ $device['ip_address'] }}, active {{ $device['last_active'] }}</p>
+                    </div>
+                    @if ($device['is_current'])
+                        <x-badge>This device</x-badge>
+                    @endif
+                </li>
+            @endforeach
+        </ul>
+    </x-card>
 
-    <p class="text-gray-600 mb-4">
-        If you do not recognise a device, sign out the others and then change your password.
-    </p>
-
-    <form method="POST" action="{{ route('devices.destroy-others') }}" class="space-y-4">
-        @csrf
-        @method('DELETE')
-
-        <div>
-            <x-input-label for="password" value="Your password" />
-            <x-text-input id="password" class="block mt-1 w-full" type="password" name="password" required autocomplete="current-password" />
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <x-primary-button>Sign out other devices</x-primary-button>
-    </form>
-</div>
-@endsection
+    <x-card title="Sign out other devices">
+        <p class="mb-5 max-w-xl">If you do not recognise a device, sign out the others and then change your password.</p>
+        <form method="POST" action="{{ route('devices.destroy-others') }}" class="max-w-md space-y-5">
+            @csrf
+            @method('DELETE')
+            <x-field name="password" label="Your password" type="password" required autocomplete="current-password" />
+            <x-button>Sign out other devices</x-button>
+        </form>
+    </x-card>
+</x-layouts.portal>

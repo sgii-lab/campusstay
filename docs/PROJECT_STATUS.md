@@ -1,14 +1,14 @@
 # Project Status
 
 **Updated:** 2026-12-18
-**Current milestone:** 1, Foundation. Slice 1.2 is complete on the branch `slice-1.2-identity`. Slice 1.3 is complete on the branch `slice-1.3-permissions`; slice 1.4 is in progress.
+**Current milestone:** 1, Foundation. Slice 1.2 is complete on the branch `slice-1.2-identity`. Slice 1.3 is complete on the branch `slice-1.3-permissions`. Slice 1.4 is complete on the branch `slice-1.4-design-system`. Slice 1.5 is in progress.
 
 | Slice | State |
 |---|---|
 | 1.1 Platform | Complete |
 | 1.2 Identity | Complete |
 | 1.3 Permissions and audit | Complete |
-| 1.4 Design system | Not started |
+| 1.4 Design system | Complete |
 | 1.5 Records | Not started |
 
 ## Last checks
@@ -17,7 +17,8 @@ Run on the PC's own PostgreSQL 17 databases.
 
 | Check | Result |
 |---|---|
-| Tests | 126 passed |
+| Tests | 135 passed |
+| Pages in a browser (`npm run check:pages`): accessibility, keyboard, 360 px width | 90 checks, no problems |
 | Code style and static analysis (level 6) | Clean |
 | Composer and npm advisories | None |
 | GitHub Actions | Updated, not run yet |
@@ -26,8 +27,7 @@ Run on the PC's own PostgreSQL 17 databases.
 
 | Defect | Planned for |
 |---|---|
-| The contact form says the message was sent, but discards it | Before the pilot, with support tickets |
-| About, privacy and terms pages describe features that do not exist yet | 1.4, then legal review |
+| The privacy policy and terms match what the site does, but no lawyer has reviewed them | Before the pilot |
 | People are not asked to accept again when the terms or privacy version changes | Before the pilot |
 | Phone numbers are not verified | When an SMS supplier is chosen (Q9) |
 | Institutions cannot be created yet, so institution roles are tested but have no real use | 2 |

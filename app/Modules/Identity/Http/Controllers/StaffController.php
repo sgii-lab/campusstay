@@ -10,9 +10,9 @@ use App\Modules\Identity\Actions\RevokeRole;
 use App\Modules\Identity\Contracts\Workspace;
 use App\Modules\Identity\Enums\Role;
 use App\Modules\Identity\Enums\WorkspaceType;
+use App\Modules\Identity\Http\Concerns\FindsWorkspace;
 use App\Modules\Identity\Models\Invitation;
 use App\Modules\Identity\Models\RoleAssignment;
-use App\Modules\Identity\Support\RoleRules;
 use Closure;
 use DomainException;
 use Illuminate\Database\Eloquent\Model;
@@ -23,6 +23,8 @@ use Illuminate\View\View;
 
 class StaffController extends Controller
 {
+    use FindsWorkspace;
+
     public function index(Request $request, WorkspaceType $type, string $workspace): View
     {
         $workspace = $this->find($request, $type, $workspace);
@@ -83,18 +85,9 @@ class StaffController extends Controller
         return $this->attempt($request, $workspace, fn () => $cancelInvitation($invitation, $request->user()), 'Invitation cancelled.');
     }
 
-    /**
-     * Outsiders get a 404, so they cannot learn that the workspace exists.
-     * Members who may not manage staff get a 403.
-     */
     private function find(Request $request, WorkspaceType $type, string $publicId): Model&Workspace
     {
-        $workspace = $type->model()::query()->where('public_id', $publicId)->firstOrFail();
-
-        abort_if($request->user()->roleIn($workspace) === null, 404);
-        RoleRules::authoriseManaging($request->user(), $workspace);
-
-        return $workspace;
+        return $this->findWorkspace($request, $type, $publicId, $type->staffPermission());
     }
 
     /**

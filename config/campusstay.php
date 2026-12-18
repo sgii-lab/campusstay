@@ -8,8 +8,13 @@ return [
     */
 
     'legal' => [
-        'terms' => '2026-12-18',
-        'privacy' => '2026-12-18',
+        'terms' => '2026-12-18.2',
+        'privacy' => '2026-12-18.2',
+    ],
+
+    'support' => [
+        'email' => 'support@campusstay.co.zw',
+        'phone' => '+263 71 795 8363',
     ],
 
     /*

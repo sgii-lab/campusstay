@@ -88,7 +88,7 @@ class SessionsTest extends TestCase
         $page = $this->browse($phone, 'GET', '/settings/devices')->assertOk();
 
         $this->assertSame(2, substr_count((string) $page->getContent(), 'Chrome on Android'));
-        $page->assertSeeInOrder(['(this device)']);
+        $page->assertSeeInOrder(['This device']);
     }
 
     public function test_signing_out_other_devices_keeps_this_one(): void

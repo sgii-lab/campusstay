@@ -1,35 +1,25 @@
-@extends('layouts.app')
-
-@section('title', 'Workspaces')
-
-@section('content')
-<div class="max-w-4xl mx-auto bg-white shadow-md rounded-lg p-6">
-    <h1 class="text-2xl font-bold mb-4">Welcome, {{ Auth::user()->name }}</h1>
-
+<x-layouts.portal title="Workspaces" intro="The organisations and institutions you work with.">
     @if (session('status'))
-        <div role="status" class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 rounded mb-4">{{ session('status') }}</div>
+        <x-alert>{{ session('status') }}</x-alert>
     @endif
 
-    <h2 class="text-lg font-semibold mb-2">Your workspaces</h2>
-
-    <ul class="divide-y mb-6">
-        @forelse ($workspaces as ['workspace' => $workspace, 'role' => $role])
-            <li class="py-3 flex flex-wrap justify-between gap-2">
-                <div>
-                    <p class="font-semibold">{{ $workspace->workspaceName() }}</p>
-                    <p class="text-sm text-gray-600">{{ $role->label() }}</p>
-                </div>
-                @if (in_array($workspace->workspaceType()->staffPermission(), $role->permissions(), true))
-                    <a href="{{ route('workspaces.staff.index', [$workspace->workspaceType()->value, $workspace->workspacePublicId()]) }}" class="underline" style="color: #1d4ed8">Manage staff</a>
-                @endif
-            </li>
-        @empty
-            <li class="py-3 text-gray-600">You are not part of an organisation or institution. Ask its owner or administrator for an invitation.</li>
-        @endforelse
-    </ul>
-
-    <p class="text-gray-600 mb-6">Property listings are not open yet.</p>
-
-    <x-account-links />
-</div>
-@endsection
+    @if ($workspaces->isEmpty())
+        <x-empty-state title="You are not part of a workspace">
+            <p>Ask the owner or administrator for an invitation. Open the link in their email to join.</p>
+        </x-empty-state>
+    @else
+        <x-card flush>
+            <ul class="divide-y divide-slate-200">
+                @foreach ($workspaces as ['workspace' => $workspace, 'role' => $role])
+                    <li class="flex flex-wrap items-center justify-between gap-3 p-5">
+                        <div class="min-w-0">
+                            <p class="break-words font-semibold text-navy-900">{{ $workspace->workspaceName() }}</p>
+                            <p class="text-sm text-slate-600">{{ $role->label() }}</p>
+                        </div>
+                        <x-button variant="secondary" :href="route('workspaces.show', [$workspace->workspaceType()->value, $workspace->workspacePublicId()])" aria-label="Open {{ $workspace->workspaceName() }}">Open</x-button>
+                    </li>
+                @endforeach
+            </ul>
+        </x-card>
+    @endif
+</x-layouts.portal>
