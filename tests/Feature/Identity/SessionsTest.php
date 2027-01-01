@@ -258,4 +258,17 @@ class SessionsTest extends TestCase
         $this->assertSame('Edge on Windows', DeviceName::from('Mozilla/5.0 (Windows NT 10.0) Chrome/140 Safari/537.36 Edg/140'));
         $this->assertSame('Unknown device', DeviceName::from(null));
     }
+
+    public function test_passwords_cannot_be_guessed_from_a_signed_in_browser(): void
+    {
+        foreach (['post' => '/confirm-password', 'delete' => '/profile'] as $method => $path) {
+            $this->actingAs(User::factory()->create());
+
+            foreach (range(1, 6) as $attempt) {
+                $this->{$method}($path, ['password' => "guess-{$attempt}"])->assertRedirect();
+            }
+
+            $this->{$method}($path, ['password' => 'password'])->assertTooManyRequests();
+        }
+    }
 }

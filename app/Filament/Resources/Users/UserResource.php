@@ -79,6 +79,7 @@ class UserResource extends Resource
                         ->successNotificationTitle('Account reinstated'),
                     Action::make('platformRole')
                         ->label('Platform role')
+                        ->rateLimit(6)
                         ->visible(fn (User $record): bool => self::mayManageRoles() && $record->isActive() && ! $record->is(auth()->user()))
                         ->modalDescription('Platform staff can see other people\'s information. The user is signed out and must set up an authenticator app.')
                         ->fillForm(fn (User $record): array => ['role' => $record->roleIn(null)?->value])
