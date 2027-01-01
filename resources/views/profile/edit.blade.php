@@ -1,42 +1,25 @@
-@extends('layouts.app')
-
-@section('content')
-<div class="max-w-2xl mx-auto p-6 bg-white shadow rounded">
-    <h2 class="text-xl font-bold mb-4">Profile</h2>
-
+<x-layouts.portal title="Profile">
     @if (session('status') === 'profile-updated')
-        <div class="bg-green-100 text-green-700 p-2 mb-4 rounded">
-            Profile updated successfully.
-        </div>
+        <x-alert>Profile saved.</x-alert>
     @endif
 
-    <form method="POST" action="{{ route('profile.update') }}" class="space-y-4">
-        @csrf
-        @method('PATCH')
+    <x-card title="Your details">
+        <form method="POST" action="{{ route('profile.update') }}" class="max-w-md space-y-5">
+            @csrf
+            @method('PATCH')
+            <x-field name="name" label="Full name" :value="$user->name" required autocomplete="name" />
+            <x-field name="email" label="Email" type="email" :value="$user->email" hint="If you change it, you will need to confirm the new address." required autocomplete="username" />
+            <x-button>Save</x-button>
+        </form>
+    </x-card>
 
-        <div>
-            <label>Name</label>
-            <input type="text" name="name" value="{{ old('name', $user->name) }}" class="w-full border rounded p-2">
-        </div>
-
-        <div>
-            <label>Email</label>
-            <input type="email" name="email" value="{{ old('email', $user->email) }}" class="w-full border rounded p-2">
-        </div>
-
-        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded">Update</button>
-    </form>
-
-    <form method="POST" action="{{ route('profile.destroy') }}" class="mt-6">
-        @csrf
-        @method('DELETE')
-
-        <div>
-            <label>Password</label>
-            <input type="password" name="password" class="w-full border rounded p-2">
-        </div>
-
-        <button type="submit" class="px-4 py-2 bg-red-600 text-white rounded">Delete Account</button>
-    </form>
-</div>
-@endsection
+    <x-card title="Delete account">
+        <p class="mb-5 max-w-xl">This removes your account for good. An organisation that has nobody else in it is deleted too.</p>
+        <form method="POST" action="{{ route('profile.destroy') }}" class="max-w-md space-y-5">
+            @csrf
+            @method('DELETE')
+            <x-field name="password" id="delete-password" label="Your password" type="password" bag="userDeletion" required autocomplete="current-password" />
+            <x-button variant="danger">Delete my account</x-button>
+        </form>
+    </x-card>
+</x-layouts.portal>

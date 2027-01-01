@@ -19,9 +19,7 @@ class AuthenticationTest extends TestCase
 
     public function test_student_users_can_authenticate_using_the_login_screen(): void
     {
-        $user = User::factory()->create([
-            'role' => 'student',
-        ]);
+        $user = User::factory()->student()->create();
 
         $response = $this->post(route('login'), [
             'email' => $user->email,
@@ -35,9 +33,7 @@ class AuthenticationTest extends TestCase
 
     public function test_landlord_users_can_authenticate_using_the_login_screen(): void
     {
-        $user = User::factory()->create([
-            'role' => 'landlord',
-        ]);
+        $user = User::factory()->landlord()->create();
 
         $response = $this->post(route('login'), [
             'email' => $user->email,
@@ -46,14 +42,12 @@ class AuthenticationTest extends TestCase
 
         $this->assertAuthenticatedAs($user);
 
-        $response->assertRedirect(route('landlord.dashboard', absolute: false));
+        $response->assertRedirect(route('workspaces.index', absolute: false));
     }
 
     public function test_users_can_not_authenticate_with_invalid_password(): void
     {
-        $user = User::factory()->create([
-            'role' => 'student',
-        ]);
+        $user = User::factory()->student()->create();
 
         $this->post(route('login'), [
             'email' => $user->email,
@@ -65,9 +59,7 @@ class AuthenticationTest extends TestCase
 
     public function test_users_can_logout(): void
     {
-        $user = User::factory()->create([
-            'role' => 'student',
-        ]);
+        $user = User::factory()->student()->create();
 
         $response = $this
             ->actingAs($user)

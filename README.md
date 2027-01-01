@@ -1,53 +1,70 @@
-# CampusStay ZW 🏠
+# CampusStay ZW
 
-CampusStay ZW is a web platform designed to help students in Zimbabwe find affordable accommodation near their campuses. It connects landlords directly with students, offering a transparent, user‑friendly experience for listing, browsing, and securing rooms.
+CampusStay ZW is a student accommodation platform for Zimbabwe. It is being rebuilt. Accounts, staff invitations, the information pages and the admin panel work today. Property search and bookings are planned.
 
----
+## Install on your computer
 
-## ✨ Features
-- **[Property Listings](ca://s?q=CampusStay_property_listings)**: Students can browse available rooms with images, descriptions, and prices.
-- **[Landlord Dashboard](ca://s?q=CampusStay_landlord_dashboard)**: Landlords can add, edit, and manage their listings.
-- **[Admin Panel](ca://s?q=CampusStay_admin_dashboard)**: Admins can approve or reject listings, ensuring quality and authenticity.
-- **[WhatsApp Integration](ca://s?q=CampusStay_WhatsApp_contact)**: Students can contact landlords directly via WhatsApp.
-- **[Authentication](ca://s?q=CampusStay_authentication)**: Role‑based access for students, landlords, and admins.
-- **[Responsive UI](ca://s?q=CampusStay_responsive_UI)**: Built with TailwindCSS for a clean, mobile‑friendly interface.
+These steps are for Debian 13 or a system based on it. Elsewhere, install the same versions another way: PHP 8.4, PostgreSQL 17 with PostGIS 3, Redis, Composer, and Node.js 22 (or 20.19 and later).
 
----
+1. Install what it needs:
 
-## 🛠 Tech Stack
-- **Backend**: Laravel 12 (PHP 8.2)
-- **Frontend**: Blade templates + TailwindCSS
-- **Database**: MySQL
-- **Admin Dashboard**: Filament
-- **Authentication**: Laravel Breeze
-- **Storage**: Local/public disk for property images
+   ```bash
+   sudo apt install --no-install-recommends git unzip composer nodejs npm redis-server postgresql-17 postgresql-17-postgis-3 \
+       php8.4-cli php8.4-pgsql php8.4-redis php8.4-bcmath php8.4-intl php8.4-gd \
+       php8.4-zip php8.4-mbstring php8.4-xml php8.4-curl
+   ```
 
----
+2. Get the code. This needs access to the repository and an [SSH key on GitHub](https://docs.github.com/en/authentication/connecting-to-github-with-ssh):
 
-## 🚀 Getting Started
+   ```bash
+   git clone git@github.com:sgii-lab/campusstay.git
+   cd campusstay
+   composer install
+   npm ci && npm run build
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-### Prerequisites
-- PHP 8.2+
-- Composer
-- MySQL
-- Node.js & npm
+3. Open `.env` and set `DB_PASSWORD` (choose one), `ADMIN_EMAIL`, and an `ADMIN_PASSWORD` of at least 12 characters.
 
-### Installation
+4. Create the databases and start the site:
+
+   ```bash
+   bash database/setup.sh      # asks for your sudo password
+   php artisan migrate --seed  # creates the tables and the first administrator
+   php artisan serve
+   ```
+
+Open <http://127.0.0.1:8000>. The admin panel is at `/admin`. On first sign-in you link an authenticator app, such as Google Authenticator, and receive recovery codes. Keep those codes somewhere safe.
+
+While changing pages, also run `npm run dev` in a second terminal, so changes show at once.
+
+To put the site on a server, follow the [deployment guide](docs/DEPLOYMENT_GUIDE.md) instead.
+
+## Emails while developing
+
+No email is really sent. With `APP_ENV=local` in `.env`, open `/dev/mail` to read them and follow their links. The page does not exist in production, and only answers a browser on the same computer.
+
+## Checks
+
 ```bash
-# Clone the repository
-git clone git@github.com:sgii-lab/campusstay.git
-cd campusstay
+php artisan test    # uses the campusstay_test database only
+composer lint       # code style
+composer analyse    # static analysis
+npm run check:pages # every page in a real browser; needs Chromium or Chrome
+```
 
-# Install dependencies
-composer install
-npm install && npm run build
+If the app still refers to deleted code after an update, run `php artisan optimize:clear`.
 
-# Configure environment
-cp .env.example .env
-php artisan key:generate
+## Documents
 
-# Run migrations
-php artisan migrate
-
-# Start local server
-php artisan serve
+| Document | Answers |
+|---|---|
+| [PROJECT_STATUS](docs/PROJECT_STATUS.md) | What is done, and what is known to be wrong? |
+| [DEVELOPMENT_ROADMAP](docs/DEVELOPMENT_ROADMAP.md) | What comes next? |
+| [SYSTEM_ARCHITECTURE](docs/SYSTEM_ARCHITECTURE.md), [DATABASE_DESIGN](docs/DATABASE_DESIGN.md) | How is it built? |
+| [DECISION_LOG](docs/DECISION_LOG.md) | Why was it built this way? |
+| [PERMISSIONS_MATRIX](docs/PERMISSIONS_MATRIX.md), [SECURITY_MODEL](docs/SECURITY_MODEL.md) | Who may do what, and how is it protected? |
+| [USER_JOURNEYS](docs/USER_JOURNEYS.md), [PRODUCT_REQUIREMENTS](docs/PRODUCT_REQUIREMENTS.md) | What should it do for people? |
+| [TESTING_STRATEGY](docs/TESTING_STRATEGY.md) | How do we know it works? |
+| [DEPLOYMENT_GUIDE](docs/DEPLOYMENT_GUIDE.md) | How does it run on a server? |

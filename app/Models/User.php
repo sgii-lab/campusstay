@@ -2,20 +2,35 @@
 
 namespace App\Models;
 
+use App\Modules\Identity\Concerns\HasRoles;
+use App\Modules\Identity\Enums\AccountStatus;
+use App\Modules\Identity\Models\Consent;
 use Database\Factories\UserFactory;
+use Filament\Auth\MultiFactor\App\Concerns\InteractsWithAppAuthentication;
+use Filament\Auth\MultiFactor\App\Concerns\InteractsWithAppAuthenticationRecovery;
+use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthentication;
+use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthenticationRecovery;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use App\Models\Property;
-use App\Models\StudentPropertyRequest;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
 
-class User extends Authenticatable
+/**
+ * @property AccountStatus $status
+ * @property Carbon|null $date_of_birth
+ * @property Carbon|null $suspended_at
+ */
+class User extends Authenticatable implements FilamentUser, HasAppAuthentication, HasAppAuthenticationRecovery, MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, HasRoles, HasUlids, InteractsWithAppAuthentication, InteractsWithAppAuthenticationRecovery, Notifiable;
 
     /**
      * The attributes that are mass assignable.
@@ -26,7 +41,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'role', // 👈 include role so you can assign landlord/admin/student
+        'date_of_birth',
         'school',
         'school_id',
         'preferences',
@@ -54,34 +69,80 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'date_of_birth' => 'date',
+            'status' => AccountStatus::class,
+            'suspended_at' => 'datetime',
         ];
     }
 
+    protected $attributes = [
+        'status' => 'active',
+    ];
+
     /**
-     * Relationship: A landlord can have many properties.
+     * The numeric ID stays the primary key; this one is safe to show publicly.
      *
-     * @return HasMany
+     * @return list<string>
      */
-    public function properties(): HasMany
+    public function uniqueIds(): array
     {
-        return $this->hasMany(Property::class, 'landlord_id');
+        return ['public_id'];
     }
 
-    public function likedProperties(): BelongsToMany
+    /**
+     * @return Attribute<string, string>
+     */
+    protected function email(): Attribute
     {
-        return $this->belongsToMany(Property::class, 'student_property_likes', 'student_id', 'property_id')
-                    ->withTimestamps();
+        return Attribute::make(set: fn (string $value): string => Str::lower($value));
     }
 
-    public function propertyRequests(): HasMany
+    /**
+     * @return HasMany<Consent, $this>
+     */
+    public function consents(): HasMany
     {
-        return $this->hasMany(StudentPropertyRequest::class, 'student_id');
+        return $this->hasMany(Consent::class);
     }
 
-    public function isAdmin(): bool
+    public function isActive(): bool
     {
-        return $this->role === 'admin';
+        return $this->status === AccountStatus::Active;
     }
 
+    /**
+     * False when the date of birth is unknown.
+     */
+    public function isAdult(): bool
+    {
+        return $this->date_of_birth !== null
+            && $this->date_of_birth->toDateString() <= self::latestAdultBirthDate();
+    }
 
+    /**
+     * Someone born on this date turns 18 today in Zimbabwe.
+     */
+    public static function latestAdultBirthDate(): string
+    {
+        return Carbon::today(config('campusstay.timezone'))
+            ->subYearsNoOverflow((int) config('campusstay.adult_age'))
+            ->toDateString();
+    }
+
+    public function canAccessPanel(Panel $panel): bool
+    {
+        return $this->isActive() && $this->isPlatformStaff();
+    }
+
+    /**
+     * The name of the route for this user's dashboard.
+     */
+    public function dashboardRoute(): string
+    {
+        return match (true) {
+            $this->isPlatformStaff() => 'filament.admin.pages.dashboard',
+            $this->isStudent() => 'student.dashboard',
+            default => 'workspaces.index',
+        };
+    }
 }

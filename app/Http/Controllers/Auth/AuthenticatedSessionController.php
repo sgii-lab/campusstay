@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Modules\Identity\Support\Destination;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -22,40 +23,14 @@ class AuthenticatedSessionController extends Controller
     /**
      * Handle an incoming authentication request.
      */
-    // public function store(LoginRequest $request): RedirectResponse
-    // {
-    //     $request->authenticate();
-
-    //     $request->session()->regenerate();
-
-    //     return redirect()->intended(route('dashboard', absolute: false));
-    // }
-
     public function store(LoginRequest $request): RedirectResponse
     {
         $request->authenticate();
 
         $request->session()->regenerate();
 
-        $user = Auth::user();
-
-        if ($user->role === 'landlord') {
-            return redirect()->route('landlord.dashboard');
-        }
-
-        if ($user->role === 'admin') {
-            return redirect('/admin'); // Filament admin panel
-        }
-
-        if ($user->role === 'student') {
-            return redirect()->route('student.dashboard');
-        }
-
-        // ✅ fallback for tests and generic users
-        return redirect()->intended(route('dashboard'));
+        return redirect()->to(Destination::for($request));
     }
-
-
 
     /**
      * Destroy an authenticated session.

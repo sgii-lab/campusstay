@@ -1,47 +1,13 @@
-@extends('layouts.app')
-
-@section('title', 'Contact Us')
-
-@section('content')
-<div class="max-w-2xl mx-auto bg-white shadow-md rounded-lg p-6">
-    <h1 class="text-2xl font-bold mb-4 text-gray-800">Contact Us</h1>
-
-    @if(session('success'))
-        <div class="mb-4 p-3 bg-green-100 text-green-700 rounded">
-            {{ session('success') }}
-        </div>
-    @endif
-
-    <form method="POST" action="{{ route('contact.submit') }}" class="space-y-4">
-        @csrf
-
+<x-layouts.page title="Contact us">
+    <p>Write to us or call. Tell us which email address you registered with if your question is about your account, but never send your password.</p>
+    <dl class="mt-6 space-y-5">
         <div>
-            <label class="block text-sm font-medium text-gray-700">Name</label>
-            <input type="text" name="name" placeholder="Your Name"
-                   class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
-                   required>
+            <dt class="font-semibold text-navy-900">Email</dt>
+            <dd><a href="mailto:{{ config('campusstay.support.email') }}" class="link inline-flex min-h-11 items-center">{{ config('campusstay.support.email') }}</a></dd>
         </div>
-
         <div>
-            <label class="block text-sm font-medium text-gray-700">Email</label>
-            <input type="email" name="email" placeholder="Your Email"
-                   class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
-                   required>
+            <dt class="font-semibold text-navy-900">Phone</dt>
+            <dd><a href="tel:{{ str_replace(' ', '', config('campusstay.support.phone')) }}" class="link inline-flex min-h-11 items-center">{{ config('campusstay.support.phone') }}</a></dd>
         </div>
-
-        <div>
-            <label class="block text-sm font-medium text-gray-700">Message</label>
-            <textarea name="message" rows="5" placeholder="Your Message"
-                      class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
-                      required></textarea>
-        </div>
-
-        <div>
-            <button type="submit"
-                    class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none">
-                Send Message
-            </button>
-        </div>
-    </form>
-</div>
-@endsection
+    </dl>
+</x-layouts.page>

@@ -1,111 +1,40 @@
-@extends('layouts.app')
-
-@section('title', 'CampusStay')
-
-@section('content')
-    <form method="GET" action="{{ route('home') }}"
-        class="flex flex-col sm:flex-row sm:flex-wrap gap-4 mb-6">
-        <input type="text" name="location" value="{{ request('location') }}"
-            placeholder="Location"
-            class="border rounded px-2 py-1 w-full sm:w-auto flex-1">
-
-        <input type="number" name="min_price" value="{{ request('min_price') }}"
-            placeholder="Min Price"
-            class="border rounded px-2 py-1 w-full sm:w-auto flex-1">
-
-        <input type="number" name="max_price" value="{{ request('max_price') }}"
-            placeholder="Max Price"
-            class="border rounded px-2 py-1 w-full sm:w-auto flex-1">
-
-        <button type="submit"
-                class="bg-blue-500 text-white px-4 py-2 rounded w-full sm:w-auto">
-            Filter
-        </button>
-
-        <a href="{{ route('home') }}"
-        class="bg-gray-300 text-black px-4 py-2 rounded w-full sm:w-auto text-center">
-            Clear
-        </a>
-    </form>
-
-
-
-
-    <h2 class="text-2xl font-bold mb-6">Available Properties</h2>
-
-    @if($properties->isEmpty())
-        <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 rounded">
-            No properties available yet. Please check back soon!
-        </div>
-    @else
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            @foreach($properties as $property)
-                <div
-                    x-data="{ open: false }"
-                    class="relative bg-white rounded-lg shadow-md overflow-hidden transform transition duration-300 hover:scale-105 hover:shadow-xl cursor-pointer"
-                    @click="open = !open"
-                >
-                    <!-- Card image -->
-                    @if($property->image)
-                        <img src="{{ asset('storage/' . $property->image) }}"
-                            alt="{{ $property->title }}"
-                            class="w-full h-48 object-cover">
-                    @endif
-
-                    <!-- Card content -->
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold text-gray-800">{{ $property->title }}</h3>
-                        <p class="text-gray-600">{{ $property->location }}</p>
-                        <p class="text-gray-900 font-bold mt-2">${{ $property->price }}/month</p>
-                    </div>
-
-                    <!-- Expanded floating panel -->
-                    <div
-                        x-show="open"
-                        x-transition:enter="transition ease-out duration-300"
-                        x-transition:enter-start="opacity-0 scale-90"
-                        x-transition:enter-end="opacity-100 scale-100"
-                        x-transition:leave="transition ease-in duration-200"
-                        x-transition:leave-start="opacity-100 scale-100"
-                        x-transition:leave-end="opacity-0 scale-90"
-                        class="absolute inset-0 bg-white rounded-lg shadow-2xl p-6 z-20"
-                    >
-                        <h3 class="text-xl font-bold mb-2">{{ $property->title }}</h3>
-                        <p class="text-gray-700 mb-2">{{ $property->description }}</p>
-                        <p class="text-gray-900 font-semibold mb-4">Price: ${{ $property->price }}/month</p>
-                        <p class="text-sm text-gray-500 mb-4">Landlord: {{ $property->landlord?->name }}</p>
-
-                        <!-- Contact buttons -->
-                        <div class="flex gap-4">
-                            <a href="mailto:{{ $property->landlord?->email }}"
-                            class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
-                                Email Landlord
-                            </a>
-                            @php
-                                $countryCode = '+263'; // or dynamically from user profile
-                                $whatsapp = ltrim($property->landlord?->whatsapp, '0'); // remove leading 0
-                                $waLink = "https://wa.me/{$countryCode}{$whatsapp}";
-                            @endphp
-
-                            <a href="{{ $waLink }}" target="_blank" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">
-                                Chat on WhatsApp
-                            </a>
-                            <!-- <a href="https://wa.me/{{ $property->landlord?->whatsapp }}"
-                            target="_blank"
-                            class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">
-                                WhatsApp Landlord
-                            </a> -->
-                        </div>
-
-                        <!-- Close button -->
-                        <button @click="open = false"
-                                class="absolute top-2 right-2 text-gray-500 hover:text-gray-700">
-                            ✕
-                        </button>
-                    </div>
+<x-layouts.public>
+    <section class="grid bg-navy-800 text-white md:grid-cols-2">
+        <div class="flex md:justify-end">
+            <div class="w-full px-4 py-14 sm:px-6 md:max-w-xl md:py-24 md:pr-12">
+                <h1 class="text-4xl font-bold leading-tight sm:text-5xl">Student accommodation in Zimbabwe</h1>
+                <p class="mt-5 max-w-md text-lg text-navy-100">
+                    CampusStay is being built to help students find a place to live near campus. Property search is not open yet, but you can set up your account now.
+                </p>
+                <div class="mt-8">
+                    @guest
+                        <x-button :href="route('register')">Create account</x-button>
+                    @else
+                        <x-button :href="route('dashboard')">Go to my dashboard</x-button>
+                    @endguest
                 </div>
-            @endforeach
+            </div>
         </div>
-    @endif
+        <div class="flex items-center justify-center bg-white px-8 py-10 md:px-12">
+            <img src="{{ asset('images/mark.webp') }}" alt="" width="456" height="329" class="h-auto w-full max-w-[14rem] md:max-w-md">
+        </div>
+    </section>
 
-@endsection
+    <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
+        <h2 class="text-2xl font-bold text-navy-800 sm:text-3xl">What you can do today</h2>
+        <div class="mt-8 grid gap-8 md:grid-cols-3">
+            <div>
+                <h3 class="text-lg font-bold text-navy-800">Students</h3>
+                <p class="mt-2">Create an account and confirm your email, so you are ready when search and applications open.</p>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold text-navy-800">Landlords and residences</h3>
+                <p class="mt-2">Register as a landlord and invite the people who help you manage your property. Adding properties comes later.</p>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold text-navy-800">Universities and colleges</h3>
+                <p class="mt-2"><a href="{{ route('contact') }}" class="link">Contact us</a> to talk about accommodation for your students.</p>
+            </div>
+        </div>
+    </section>
+</x-layouts.public>
